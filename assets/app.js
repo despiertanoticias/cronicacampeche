@@ -1,4 +1,4 @@
-/* Despierta Campeche — lógica del sitio (sin dependencias). */
+/* Crónica Campeche — lógica del sitio (sin dependencias). */
 (function(){
 "use strict";
 var NOTAS=(window.NOTAS||[]).slice(), IMG=window.IMAGENES||{};
@@ -77,7 +77,7 @@ function cabecera(actual){
   '<span class="der"><span class="clima-mini"><i></i>Campeche '+(HOY.clima.ahora!==""&&HOY.clima.ahora!=null?HOY.clima.ahora:HOY.clima.max)+'°</span><a href="/#suscribete">Registrarse</a></span></div></div>'+
   '<header class="mast"><div class="wrap fila">'+
     '<button class="icono" type="button" id="abrir-menu" aria-label="Abrir menú">'+svgMenu+'</button>'+
-    '<a class="logo" href="/" aria-label="Despierta Campeche, inicio"><img src="/assets/logo.webp" width="900" height="255" alt="Despierta Campeche"></a>'+
+    '<a class="logo" href="/" aria-label="Crónica Campeche, inicio"><img src="/assets/logo.webp" width="900" height="312" alt="Crónica Campeche"></a>'+
     '<div class="acciones"><button class="icono" type="button" id="abrir-buscar" aria-label="Buscar">'+svgLupa+'</button><a class="btn" href="/#suscribete">Suscríbete</a></div>'+
   '</div><nav class="secciones" aria-label="Secciones"><div class="wrap"><ul>'+navLinks(actual)+'</ul></div></nav></header>'+
   '<div class="overlay" id="menu" hidden role="dialog" aria-label="Menú"><button class="icono cerrar" type="button" data-cerrar aria-label="Cerrar menú">'+svgX+'</button>'+
@@ -89,28 +89,28 @@ function cabecera(actual){
 function rail(){
   var c=HOY.clima,popular=NOTAS.filter(function(n){return n.dest}).slice(0,5),h='<aside class="rail" aria-label="Campeche hoy">';
   h+='<div class="panel"><h4>Clima en Campeche <small>SMN · Conagua</small></h4><div class="clima-p">'+
-    '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="#f2a12a"/><rect x="16" y="30" width="40" height="20" rx="10" fill="#0b2255"/><path d="M26 54l-2 5M36 54l-2 5M46 54l-2 5" stroke="#c32c27" stroke-width="2.5" stroke-linecap="round"/></svg>'+
+    '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="#f2a12a"/><rect x="16" y="30" width="40" height="20" rx="10" fill="#002a53"/><path d="M26 54l-2 5M36 54l-2 5M46 54l-2 5" stroke="#c32c27" stroke-width="2.5" stroke-linecap="round"/></svg>'+
     '<div><b>'+(c.ahora!==""&&c.ahora!=null?c.ahora:c.max)+'°</b><br><span>Máx '+c.max+'° · Mín '+c.min+'°</span></div></div><p class="txt">'+esc(c.texto)+'</p>'+
     '<div class="filas">'+(c.carmenMax!=null&&c.carmenMax!==""?'<div class="f">Ciudad del Carmen <span class="dato">'+c.carmenMax+'° / '+c.carmenMin+'°</span></div>':'')+
     c.filas.map(function(f){return '<div class="f">'+esc(f[0])+' <span class="chip c-'+f[2]+'">'+esc(f[1])+'</span></div>'}).join("")+'</div></div>';
   if(HOY.carreteras.length)h+='<div class="panel"><h4>Carreteras y puentes <small>Al corte</small></h4><div class="filas">'+
-    HOY.carreteras.map(function(t){return '<div class="f"><span class="linea-m"><i style="background:'+esc(t[2]||"#0b2255")+'">'+esc(t[1])+'</i>'+esc(t[0])+'</span><span class="chip c-'+t[4]+'">'+esc(t[3])+'</span></div>'}).join("")+'</div></div>';
+    HOY.carreteras.map(function(t){return '<div class="f"><span class="linea-m"><i style="background:'+esc(t[2]||"#002a53")+'">'+esc(t[1])+'</i>'+esc(t[0])+'</span><span class="chip c-'+t[4]+'">'+esc(t[3])+'</span></div>'}).join("")+'</div></div>';
   if(HOY.indicadores.length)h+='<div class="panel"><h4>Precios del día</h4><div class="filas">'+
     HOY.indicadores.map(function(x){return '<div class="f"><span>'+esc(x[0])+(x[2]?'<small class="sub">'+esc(x[2])+'</small>':'')+'</span><span class="dato">'+esc(x[1])+'</span></div>'}).join("")+'</div></div>';
   if(HOY.agenda.length)h+='<div class="panel"><h4>Agenda <small>Campeche</small></h4><ul class="marchas">'+
     HOY.agenda.map(function(m){return '<li><time>'+esc(m[0])+'</time><span>'+esc(m[1])+'</span></li>'}).join("")+'</ul></div>';
   h+='<div class="panel popular"><h4>Popular</h4><ol>'+popular.map(function(n){return '<li><a href="'+url(n)+'">'+esc(n.t)+'</a></li>'}).join("")+'</ol></div>'+
-  '<div class="panel news" id="suscribete"><h4>Suscríbeme</h4><p>Recibe Despierta Campeche en tu correo cada mañana.</p>'+
+  '<div class="panel news" id="suscribete"><h4>Suscríbeme</h4><p>Recibe Crónica Campeche en tu correo cada mañana.</p>'+
     '<form id="form-news"><label for="email" class="sr">Correo electrónico</label><input id="email" type="email" required placeholder="tucorreo@ejemplo.com"><button class="btn" type="submit">Suscribirme</button><span class="nota-form" id="form-msg">Pronto podrás recibir el boletín diario.</span></form></div>'+
   '</aside>';
   return h;
 }
 function pie(){
-  return '<footer class="pie"><div class="wrap"><div><span class="marca"><img src="/assets/logo.webp" width="900" height="255" alt="Despierta Campeche"></span>'+
-  '<p style="margin:14px 0 0;max-width:46ch">Una publicación de la editorial de <a href="https://despiertadominicana.com/" target="_blank" rel="noopener" style="text-decoration:underline">Despierta Dominicana</a>. Las notas resumen información de otros medios y enlazan a sus fuentes originales.</p></div>'+
+  return '<footer class="pie"><div class="wrap"><div><span class="marca"><img src="/assets/logo-blanco.webp" width="900" height="312" alt="Crónica Campeche"></span>'+
+  '<p style="margin:16px 0 0;max-width:46ch">Periodismo en tiempo real desde Campeche. Nuestras notas resumen información de otros medios y enlazan a sus fuentes originales.</p></div>'+
   '<div><h5>Secciones</h5><ul>'+ORDEN_NAV.slice(0,6).map(function(c){return '<li><a href="'+urlSec(c)+'">'+CATS[c]+'</a></li>'}).join("")+'</ul></div>'+
-  '<div><h5>Empresa</h5><ul><li><a href="/creditos.html">Créditos de imágenes</a></li><li><a href="/#suscribete">Suscripción</a></li><li>Acerca de</li><li>Contacto</li><li>Política de privacidad</li></ul></div>'+
-  '<div class="copy">© 2026 Despierta Campeche. Fotografías de Wikimedia Commons con licencias libres; ver <a href="/creditos.html" style="text-decoration:underline">créditos</a>.</div></div></footer>';
+  '<div><h5>Más</h5><ul><li><a href="/creditos.html">Créditos de imágenes</a></li><li><a href="/#suscribete">Suscripción</a></li></ul></div>'+
+  '<div class="copy">© '+new Date().getFullYear()+' Crónica Campeche · cronicacampeche.com.mx. Fotografías de Wikimedia Commons con licencias libres; ver <a href="/creditos.html" style="text-decoration:underline">créditos</a>.</div></div></footer>';
 }
 
 /* ---------- páginas ---------- */
@@ -140,12 +140,12 @@ function seccion(){
     var t=q.toLowerCase();
     lista=NOTAS.filter(function(n){return (n.t+" "+n.r+" "+CATS[n.c]).toLowerCase().indexOf(t)>-1});
     titulo='Resultados para “'+esc(q)+'”'; sub=lista.length+(lista.length===1?" nota":" notas");
-    document.title="Buscar: "+q+" · Despierta Campeche";
+    document.title="Buscar: "+q+" · Crónica Campeche";
   }else{
     if(!CATS[c])c="campeche";
     lista=NOTAS.filter(function(n){return n.c===c});
     titulo=CATS[c]; sub=lista.length+" notas";
-    document.title=CATS[c]+" · Despierta Campeche";
+    document.title=CATS[c]+" · Crónica Campeche";
   }
   var cuerpo=lista.length?'<div class="lista">'+lista.map(fila).join("")+'</div>':'<p class="vacio">No encontramos notas. Prueba con otra palabra o vuelve a la <a href="/" style="text-decoration:underline">portada</a>.</p>';
   return {actual:q?"":c,html:'<div class="wrap"><main class="cuerpo" id="contenido"><div><div class="cabeza"><h1>'+titulo+'</h1><p>'+sub+'</p></div>'+cuerpo+'</div>'+rail()+'</main></div>'};
@@ -154,7 +154,7 @@ function nota(){
   var idNota=param("id")||document.body.getAttribute("data-id"), n=porId(idNota);
   if(!n&&pedirArchivo(idNota))return {actual:"",html:'<div class="wrap"><main class="cuerpo" id="contenido"><div><p class="vacio">Cargando nota…</p></div>'+rail()+'</main></div>'};
   if(!n)return {actual:"",html:'<div class="wrap"><main class="cuerpo" id="contenido"><div><div class="cabeza"><h1>Nota no encontrada</h1></div><p class="vacio">Esta nota no existe o fue retirada. Vuelve a la <a href="/" style="text-decoration:underline">portada</a>.</p></div>'+rail()+'</main></div>'};
-  document.title=n.t+" · Despierta Campeche";
+  document.title=n.t+" · Crónica Campeche";
   var meta=document.querySelector('meta[name="description"]');if(meta)meta.setAttribute("content",n.r);
   var m=IMG[n.img]||{}, rel=NOTAS.filter(function(x){return x.c===n.c&&x.id!==n.id}).slice(0,3);
   var credito=n.foto?esc(n.cred||""):m.file&&!/^(\/?img\/|https?:)/.test(m.file)?'Foto: '+esc(m.alt)+' · <a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(m.file)+'" target="_blank" rel="noopener">Wikimedia Commons</a> (imagen de referencia)':esc(m.alt||"");
