@@ -1,7 +1,7 @@
-# Despierta Campeche
+# Crónica Campeche
 
 ## Cómo publicar una nota (panel)
-1. Entra a **https://despiertacampeche.com/admin**.
+1. Entra a **https://cronicacampeche.com.mx/admin**.
 2. Inicia sesión con GitHub.
 3. En **Notas → Nueva nota**, llena titular, sección, resumen y, si quieres, el texto completo y una foto.
 4. Pulsa **Guardar / Publicar**. En uno o dos minutos aparece en el sitio.
@@ -9,7 +9,7 @@
 Desde el mismo panel puedes editar o borrar notas y cambiar los **Datos del día** (clima, carreteras y puentes, precios y agenda).
 
 ## Publicación automática
-Dos veces al día (alrededor de las 6:45 y las 18:45, hora del centro) una tarea programada agrega las 20 noticias más importantes y actualiza los datos del día. Las instrucciones que sigue están en `AUTOMATIZACION.md`; si las cambias, la siguiente ejecución usa la versión nueva.
+Una vez al día (alrededor de las 6:50, hora del centro) una tarea programada agrega 30 noticias (20 de Campeche y 10 nacionales) y actualiza los datos del día. Las instrucciones que sigue están en `AUTOMATIZACION.md`; si las cambias, la siguiente ejecución usa la versión nueva.
 
 ## Secciones
 Campeche (capital y resto del estado), Carmen (Ciudad del Carmen, Isla Aguada, Sabancuy y la Laguna de Términos), Nacional, Política, Economía, Internacional, Entretenimiento, Tecnología, Educación y Deportes.

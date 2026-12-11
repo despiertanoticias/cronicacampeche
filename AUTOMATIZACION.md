@@ -1,16 +1,16 @@
 # Publicación automática — instrucciones para la tarea programada
 
-Esta tarea corre dos veces al día (mañana y tarde, hora del centro de México, la misma de Campeche) y publica en despiertacampeche.com.
+Esta tarea corre una vez al día (por la mañana, hora del centro de México, la misma de Campeche) y publica en cronicacampeche.com.mx.
 
 ## 1. Buscar las noticias
-- Busca en la web las noticias más importantes de las últimas 12 horas en el estado de Campeche (San Francisco de Campeche, Ciudad del Carmen, Champotón, Escárcega, Calkiní, Hecelchakán, Hopelchén, Calakmul, Candelaria, Palizada, Tenabo, Seybaplaya y Dzitbalché), en México y en el mundo.
+- Busca en la web las noticias más importantes de las últimas 24 horas en el estado de Campeche (San Francisco de Campeche, Ciudad del Carmen, Champotón, Escárcega, Calkiní, Hecelchakán, Hopelchén, Calakmul, Candelaria, Palizada, Tenabo, Seybaplaya y Dzitbalché), en México y en el mundo.
 - Prioridad: Campeche > Carmen > Nacional > Política > Economía > Internacional > Deportes > Entretenimiento > Tecnología > Educación.
 - Medios locales: Tribuna Campeche, Por Esto! Campeche, Novedades Campeche, Diario de Yucatán (sección Campeche), La Jornada Maya, Sur de Campeche, Expreso Campeche, Campeche HOY, Ciudad del Carmen.com.mx y los comunicados del Gobierno del Estado, la Fiscalía, la SEDUC, Protección Civil y los ayuntamientos. Para lo nacional e internacional: Uno TV, Infobae México, Milenio, El Universal, La Jornada, El Financiero, Expansión y EFE.
 - Abre cada nota para confirmar los datos.
 - Antes de escribir, lee los títulos de `content/notas/` de los últimos 2 días y **no repitas** una nota que ya existe. Si un tema avanzó, escribe una nota nueva con el dato nuevo.
 
-## 2. Escribir 20 notas
-Crea **exactamente 20** archivos nuevos en `content/notas/`, uno por nota, con nombre `AAAA-MM-DD-titular-en-minusculas-con-guiones.json` (máximo 70 caracteres después de la fecha) y este formato:
+## 2. Escribir 30 notas
+Crea **exactamente 30** archivos nuevos en `content/notas/`, uno por nota, con nombre `AAAA-MM-DD-titular-en-minusculas-con-guiones.json` (máximo 70 caracteres después de la fecha) y este formato:
 
 ```json
 {
@@ -29,10 +29,10 @@ Crea **exactamente 20** archivos nuevos en `content/notas/`, uno por nota, con n
 ```
 
 Reglas:
-- `seccion`: campeche, carmen, nacional, politica, economia, internacional, entretenimiento, tecnologia, educacion o deportes. **Al menos 8 de las 20 deben ser de Campeche** (secciones `campeche` o `carmen`, o temas del estado en `politica`, `economia`, `educacion` o `deportes`), y al menos 2 de `carmen`.
+- `seccion`: campeche, carmen, nacional, politica, economia, internacional, entretenimiento, tecnologia, educacion o deportes. **20 de las 30 deben ser de Campeche** (secciones `campeche` o `carmen`, o temas del estado en `politica`, `economia`, `educacion` o `deportes`), con al menos 3 de `carmen`. **Las otras 10 son nacionales**: lo más importante de México, en `nacional`, `politica`, `economia` u otra sección que corresponda. Si no hay suficientes noticias reales de Campeche en 24 horas, amplía a 48 horas; nunca inventes notas para completar.
 - Usa `carmen` para el municipio de Carmen: Ciudad del Carmen, Isla Aguada, Sabancuy, Atasta, la Laguna de Términos y la actividad petrolera de Pemex en la isla.
 - `fecha`: la hora de la ejecución en Campeche (tiempo del centro). Usa minutos distintos para conservar el orden de importancia (la más importante con la hora más reciente).
-- Marca `"destacada": true` en las 4 más importantes. Al menos 2 de ellas deben ser de Campeche.
+- Marca `"destacada": true` en las 4 más importantes. Al menos 3 de ellas deben ser de Campeche.
 - `imagen_tema`: una de las claves de `assets/imagenes.js` que corresponda al tema (lugar o asunto). Si ninguna encaja, usa `catedral` para la capital, `carmen` para Ciudad del Carmen o `zocalo` para el país.
 - **Redacta todo con tus propias palabras.** No copies frases de los medios; como máximo, una cita breve (menos de 15 palabras) entre comillas si la frase exacta importa.
 - **No inventes datos.** Cada cifra, nombre o fecha debe estar en la fuente enlazada. Si una fuente solo da el titular, escribe una nota breve con eso.
@@ -50,6 +50,6 @@ Edita `content/hoy.json` (mismo formato que ya tiene):
 
 ## 4. Revisar y publicar
 1. Ejecuta `node scripts/build.mjs`. Si marca errores, corrígelos.
-2. Confirma que hay 20 archivos nuevos y que ninguno repite una nota anterior.
-3. Haz commit en `main` con el mensaje `Noticias del AAAA-MM-DD (mañana|tarde)` y push. Netlify publica solo.
+2. Confirma que hay 30 archivos nuevos (20 de Campeche y 10 nacionales) y que ninguno repite una nota anterior.
+3. Haz commit en `main` con el mensaje `Noticias del AAAA-MM-DD` y push. Netlify publica solo.
 4. Envía al usuario un mensaje corto: cuántas notas se publicaron, los 4 titulares destacados y cualquier problema.

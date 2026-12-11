@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://despiertacampeche.com/sitemap.xml
+Sitemap: https://cronicacampeche.com.mx/sitemap.xml
