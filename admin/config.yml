@@ -1,15 +1,15 @@
-# Panel de publicación de Despierta Campeche
+# Panel de publicación de Crónica Campeche
 backend:
   name: github
-  repo: despiertanoticias/despiertacampeche
+  repo: despiertanoticias/cronicacampeche
   branch: main
   commit_messages:
     create: "Nueva nota: {{slug}}"
     update: "Edita nota: {{slug}}"
     delete: "Borra nota: {{slug}}"
 
-site_url: https://despiertacampeche.com
-display_url: https://despiertacampeche.com
+site_url: https://cronicacampeche.com.mx
+display_url: https://cronicacampeche.com.mx
 logo_url: /assets/logo.webp
 locale: es
 
