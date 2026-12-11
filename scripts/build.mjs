@@ -12,8 +12,8 @@ import { agregarVivo } from "./vivo.mjs";
 
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CARPETA = path.join(RAIZ, "content/notas");
-const SITIO = "https://despiertacampeche.com";
-const NOMBRE = "Despierta Campeche";
+const SITIO = "https://cronicacampeche.com.mx";
+const NOMBRE = "Crónica Campeche";
 const SECCIONES = ["campeche","carmen","nacional","politica","economia","internacional","entretenimiento","tecnologia","educacion","deportes"];
 const CATS = {campeche:"Campeche",carmen:"Carmen",nacional:"Nacional",politica:"Política",economia:"Economía",internacional:"Internacional",entretenimiento:"Entretenimiento",tecnologia:"Tecnología",educacion:"Educación",deportes:"Deportes"};
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -133,7 +133,7 @@ function paginaNota(n) {
   const url = SITIO + urlNota(n);
   const titulo = `${n.t} · ${NOMBRE}`;
   const desc = (n.r || n.b || n.t).replace(/\s+/g, " ").slice(0, 300);
-  const imagen = imagenDe(n) || SITIO + "/assets/logo.png";
+  const imagen = imagenDe(n) || SITIO + "/assets/compartir.jpg";
   const m = IMG[n.img] || {};
   const credito = n.foto ? esc(n.cred || "") : esc(m.alt || "");
   const etiqueta = n.p ? `<p class="patrocinado" style="display:inline-block;margin:0 0 12px;padding:4px 10px;border:1px solid currentColor;border-radius:4px;font:700 12px/1.4 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase">Contenido patrocinado</p>` : "";
@@ -159,7 +159,7 @@ function paginaNota(n) {
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(url)}">
-<meta name="theme-color" content="#0b2255">
+<meta name="theme-color" content="#002a53">
 <meta property="og:site_name" content="${esc(NOMBRE)}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(n.t)}">
@@ -174,7 +174,7 @@ function paginaNota(n) {
 <meta name="twitter:title" content="${esc(n.t)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${esc(imagen)}">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600;75..100,700;75..100,800;75..100,900&family=Montserrat:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
@@ -183,7 +183,7 @@ function paginaNota(n) {
 </head>
 <body data-pagina="nota" data-id="${esc(n.id)}">
 <div id="app">
-<header class="mast"><div class="wrap fila"><a class="logo" href="/" aria-label="${esc(NOMBRE)}, inicio"><img src="/assets/logo.webp" width="900" height="255" alt="${esc(NOMBRE)}"></a></div>
+<header class="mast"><div class="wrap fila"><a class="logo" href="/" aria-label="${esc(NOMBRE)}, inicio"><img src="/assets/logo.webp" width="900" height="312" alt="${esc(NOMBRE)}"></a></div>
 <nav class="secciones" aria-label="Secciones"><div class="wrap"><ul>${navLinks(n.c)}</ul></div></nav></header>
 <div class="wrap"><main class="cuerpo" id="contenido"><article class="nota-art">
 <div class="migas"><a href="/">Portada</a><span>›</span><a href="/seccion.html?s=${n.c}">${CATS[n.c]}</a></div>
@@ -193,7 +193,7 @@ ${imagenDe(n) ? `<figure><div class="img"><img src="${esc(imagenDe(n))}" alt="${
 <div class="texto">${parrafos(n)}</div>
 ${fuentes}
 </article></main></div>
-<footer class="pie"><div class="wrap"><div class="copy">© 2026 ${esc(NOMBRE)}. Una publicación de la editorial de Despierta Dominicana.</div></div></footer>
+<footer class="pie"><div class="wrap"><div class="copy">© ${new Date().getFullYear()} ${esc(NOMBRE)} · cronicacampeche.com.mx</div></div></footer>
 </div>
 <script src="/assets/imagenes.js"></script>
 <script src="/assets/datos.js?v=${v}"></script>
